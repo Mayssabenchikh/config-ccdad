@@ -27,7 +27,7 @@ spec:
 
       containers:
         - name: app
-          image: ghcr.io/mayssabenchikh/app-ccdad:0629fe17bc4c4e46c9f3466a1a9d567a59ceccc7
+          image: ghcr.io/mayssabenchikh/app-ccdad:2fb721170e3a340d65ed0112cb338a298bdbcaab
 
           ports:
             - containerPort: 8080
