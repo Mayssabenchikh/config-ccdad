@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: success-rate
+
+spec:
+  args:
+    - name: canary-hash
+
+  metrics:
+    - name: success-rate
+      interval: 20s
+      count: 3
+      failureLimit: 1
+      successCondition: result[0] >= 0.95
+
+      provider:
+        prometheus:
+          address: http://prometheus-server.monitoring.svc.cluster.local:80
+          query: |
+            sum(rate(http_requests_total{rollouts_pod_template_hash="{{args.canary-hash}}",status!~"5.."}[1m]))
+            /
+            sum(rate(http_requests_total{rollouts_pod_template_hash="{{args.canary-hash}}"}[1m]))

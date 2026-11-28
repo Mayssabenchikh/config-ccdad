@@ -6,3 +6,4 @@ namespace: ccdad
 resources:
   - rollout.yaml
   - service.yaml
+  - analysis-template.yaml
